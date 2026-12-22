@@ -1,6 +1,9 @@
 import { discoveredPhotos } from 'virtual:user-photos';
 
-export const PLACEHOLDER_PHOTO = '/images/placeholders/photo-placeholder.svg';
+const BASE = import.meta.env.BASE_URL || '/';
+const withBase = (relPath) => `${BASE}${relPath.replace(/^\/+/, '')}`;
+
+export const PLACEHOLDER_PHOTO = withBase('images/placeholders/photo-placeholder.svg');
 
 /**
  * Curated mapping of Sneha's 6 photographs in `/photo` across all chapters,
@@ -8,12 +11,12 @@ export const PLACEHOLDER_PHOTO = '/images/placeholders/photo-placeholder.svg';
  * across her journey from KG to her 20th birthday.
  */
 const curatedPhotoPaths = {
-  'photo-01': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.20 PM (1).jpeg'),
-  'photo-02': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.07 PM.jpeg'),
-  'photo-03': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.07 PM (1).jpeg'),
-  'photo-04': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.21 PM (1).jpeg'),
-  'photo-05': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.20 PM.jpeg'),
-  'photo-06': encodeURI('/photo/WhatsApp Image 2026-12-22 at 8.24.21 PM.jpeg')
+  'photo-01': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.20 PM (1).jpeg')),
+  'photo-02': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.07 PM.jpeg')),
+  'photo-03': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.07 PM (1).jpeg')),
+  'photo-04': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.21 PM (1).jpeg')),
+  'photo-05': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.20 PM.jpeg')),
+  'photo-06': withBase(encodeURI('photo/WhatsApp Image 2026-12-22 at 8.24.21 PM.jpeg'))
 };
 
 const baseSlots = [
@@ -83,7 +86,7 @@ const curatedSet = new Set(Object.values(curatedPhotoPaths));
 const uploadedAll = [
   ...(discoveredPhotos?.photoFolder || []),
   ...(discoveredPhotos?.snehaFolder || [])
-];
+].map((u) => withBase(u));
 
 export const photos = baseSlots.map((slot) => ({
   ...slot,
