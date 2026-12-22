@@ -1,0 +1,65 @@
+@media (max-width: 960px) {
+  .opening-layout,
+  .chapter-story-grid,
+  .memories-trio-grid,
+  .wa-showcase-grid,
+  .trust-section-card,
+  .birthday-stage-grid,
+  .gift-interactive-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .opening-copy {
+    text-align: center;
+  }
+
+  .op-actions {
+    justify-content: center;
+  }
+
+  .memories-footer-grid .photo-column {
+    order: 2;
+  }
+
+  .story-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-chapter {
+    padding: 4.2rem 0.95rem 5.2rem;
+  }
+
+  .music-controller {
+    top: 0.65rem;
+    right: 0.65rem;
+    padding: 0.34rem 0.55rem;
+  }
+
+  .mc-volume {
+    width: 44px;
+  }
+
+  .film-hud-dock {
+    left: 50%;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .hud-film-toggle,
+  .hud-next-btn {
+    padding: 0.48rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .cinema-viewport-stage {
+    height: clamp(190px, 30vh, 260px);
+  }
+
+  .polaroid-frame {
+    width: min(100%, 270px);
+  }
+}

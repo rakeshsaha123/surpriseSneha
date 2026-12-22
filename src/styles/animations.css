@@ -1,0 +1,77 @@
+@keyframes pulseStar {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+@keyframes eqBar {
+  0% { height: 4px; }
+  100% { height: 13px; }
+}
+
+@keyframes driftCloud {
+  0% { transform: translateX(-18px); }
+  100% { transform: translateX(36px); }
+}
+
+@keyframes butterflyFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(18px, -22px) rotate(6deg); }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseNotif {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 183, 124, 0.35); }
+  50% { box-shadow: 0 0 28px 6px rgba(185, 162, 216, 0.42); }
+}
+
+@keyframes flickerFlame {
+  0% { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1.08) rotate(3deg); }
+}
+
+@keyframes balloonRise {
+  0% { transform: translateY(0) rotate(-4deg); opacity: 0; }
+  10% { opacity: 0.72; }
+  90% { opacity: 0.72; }
+  100% { transform: translateY(-120vh) rotate(6deg); opacity: 0; }
+}
+
+.bf-wing-left {
+  transform-origin: 40px 34px;
+  animation: flapLeft 0.55s ease-in-out infinite alternate;
+}
+
+.bf-wing-right {
+  transform-origin: 40px 34px;
+  animation: flapRight 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes flapLeft {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.55); }
+}
+
+@keyframes flapRight {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
